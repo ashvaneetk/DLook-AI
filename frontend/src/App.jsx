@@ -1,6 +1,18 @@
 import { useState } from "react";
 import Landing from "./Landing";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
+function buildSearchUrl(searchQuery) {
+  const path = `/api/web3compass/search?term=${encodeURIComponent(searchQuery)}&limit=10`;
+
+  if (!API_BASE_URL) {
+    return path;
+  }
+
+  return `${API_BASE_URL.replace(/\/$/, "")}${path}`;
+}
+
 export default function App() {
   const [hasSearched, setHasSearched] = useState(false);
   const [query, setQuery] = useState("");
@@ -18,7 +30,7 @@ export default function App() {
     setError("");
 
     try {
-      const response = await fetch(`/api/web3compass/search?term=${encodeURIComponent(query)}&limit=10`);
+      const response = await fetch(buildSearchUrl(query));
       if (!response.ok) throw new Error("Web3Compass search unavailable");
 
       const data = await response.json();
@@ -54,7 +66,7 @@ export default function App() {
     setError("");
 
     try {
-      const response = await fetch(`/api/web3compass/search?term=${encodeURIComponent(searchQuery)}&limit=10`);
+      const response = await fetch(buildSearchUrl(searchQuery));
       if (!response.ok) throw new Error("Web3Compass search unavailable");
 
       const data = await response.json();
