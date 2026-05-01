@@ -159,6 +159,46 @@ body {
   margin: 0.5rem 0 0;
 }
 
+/* Pagination and footer */
+.results-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-info {
+  color: #d8e2ff;
+  font-size: 1rem;
+}
+
+.page-info .total-results {
+  color: #a5b8f7;
+  margin-left: 0.6rem;
+  font-weight: 500;
+}
+
+.pagination-bar.bottom {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pagination-bar.bottom button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.4rem 0.8rem;
+  background: linear-gradient(120deg, #6f7dff, #26d0ce);
+  color: #07102a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagination-bar.bottom button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .result-card a {
   color: #7fd2ff;
   text-decoration: none;

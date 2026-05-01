@@ -182,6 +182,7 @@ app.get("/api/web3compass/search", async (req, res, next) => {
   try {
     const term = `${req.query.term || req.query.q || req.query.search || ""}`.trim();
     const limit = parseLimit(req.query.limit, 10);
+    const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
 
     if (!term) {
       return res.status(400).json({
@@ -189,7 +190,7 @@ app.get("/api/web3compass/search", async (req, res, next) => {
       });
     }
 
-    const result = await searchWeb3Compass(term, limit);
+    const result = await searchWeb3Compass(term, limit, page);
 
     return res.json({
       query: result.query,
@@ -199,7 +200,10 @@ app.get("/api/web3compass/search", async (req, res, next) => {
         mode: "web3compass-live",
         engine: "web3compass",
         title: result.title,
-        returned: result.resultCount
+        returned: result.resultCount,
+        page: result.meta.page,
+        take: result.meta.take,
+        pageCount: result.meta.pageCount
       }
     });
   } catch (error) {

@@ -7,9 +7,12 @@ function normalizeText(value) {
   return `${value || ""}`.replace(/\s+/g, " ").trim();
 }
 
-function buildSearchUrl(term) {
+function buildSearchUrl(term, page = 1, take = 10) {
   const normalizedTerm = normalizeText(term);
-  return `${WEB3COMPASS_API_BASE}/search?query=${encodeURIComponent(normalizedTerm)}&page=1&take=10`;
+  const safePage = Math.max(1, Math.floor(Number(page) || 1));
+  const safeTake = Math.max(1, Math.floor(Number(take) || 10));
+
+  return `${WEB3COMPASS_API_BASE}/search?query=${encodeURIComponent(normalizedTerm)}&page=${safePage}&take=${safeTake}`;
 }
 
 function stripHtml(value) {
@@ -35,7 +38,7 @@ function normalizeResult(item, index) {
   };
 }
 
-async function searchWeb3Compass(term, limit = 10) {
+async function searchWeb3Compass(term, limit = 10, page = 1) {
   const normalizedTerm = normalizeText(term);
 
   if (!normalizedTerm) {
@@ -48,7 +51,7 @@ async function searchWeb3Compass(term, limit = 10) {
     };
   }
 
-  const searchUrl = buildSearchUrl(normalizedTerm);
+  const searchUrl = buildSearchUrl(normalizedTerm, page, limit);
   const response = await axios.get(searchUrl, {
     timeout: 15000,
     proxy: false,
@@ -80,7 +83,11 @@ async function searchWeb3Compass(term, limit = 10) {
     title,
     resultCount: payload?.meta?.itemCount ?? sourceResults.length,
     results: finalResults,
-    meta: payload.meta || {}
+    meta: {
+      ...(payload.meta || {}),
+      page: Math.max(1, Math.floor(Number(page) || 1)),
+      take: Math.max(1, Math.floor(Number(limit) || 10))
+    }
   };
 }
 
