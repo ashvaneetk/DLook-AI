@@ -35,6 +35,10 @@ function parseLimit(value, fallback = 5) {
   return Math.min(20, Math.max(1, Math.floor(parsed)));
 }
 
+app.get("/", (_req, res) => {
+  res.send("Backend is running 🚀");
+});
+
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
