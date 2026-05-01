@@ -29,7 +29,7 @@ export default function Landing({ onSearch }) {
       <div className="landing-features">
         <div className="feature">
           <h3>Live Results</h3>
-          <p>Real-time Web3 content powered by Web3Compass</p>
+          <p>Real-time Web3 content</p>
         </div>
         <div className="feature">
           <h3>AI Ranking</h3>
